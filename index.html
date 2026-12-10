@@ -171,6 +171,22 @@ footer{max-width:820px;margin:0 auto;padding:0 max(4vw,16px) 32px;color:var(--mu
 </style>
 </head>
 <body>
+<!-- LINEの中で開いたときだけ出るお知らせ（ブラウザで開き直す案内） -->
+<style>
+#hhLine{display:none;box-sizing:border-box;max-width:1080px;margin:12px auto;padding:0 16px;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;position:relative;z-index:50}
+#hhLine .hh-in{padding:14px 16px;border-radius:14px;border:1.5px solid #d9a38f;background:#fffaf3;color:#4a3b36;font-size:14.5px;line-height:1.7;text-align:left}
+#hhLine p{margin:0 0 8px}
+#hhLine a{display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;border-radius:12px;background:#b45f56;color:#fff;font-weight:700;text-decoration:none}
+#hhLine small{display:block;margin-top:8px;color:#7a6860;font-size:13.5px;line-height:1.65}
+html.hh-line body #hhLine[role]{display:block!important}
+@media print{html.hh-line body #hhLine[role],#hhLine{display:none!important}}
+</style>
+<aside id="hhLine" role="status"><div class="hh-in">
+  <p><b>LINEの中で開いています。</b>結果の印刷・PDF保存は、Safari や Chrome などのブラウザで開くとできます。</p>
+  <a id="hhLineOpen" href="?openExternalBrowser=1">ブラウザで開き直す</a>
+  <small>切り替わらないときは、画面の「…」のメニューから「ブラウザで開く」を選んでください（メニューの場所は、右上・右下など機種によって違います）。</small>
+</div></aside>
+<script>(function(){try{if(/\bLine\//i.test(navigator.userAgent)){var u=new URL(location.href);u.searchParams.set('openExternalBrowser','1');document.getElementById('hhLineOpen').href=u.toString();document.documentElement.classList.add('hh-line')}}catch(e){}})();</script>
 <header class="top">
   <div class="brand"><small>発達支援ほほえみ</small><b>脳バランス調整法 コース選びナビ</b></div>
   <nav class="topnav" id="topnav"></nav>
